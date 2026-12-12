@@ -19,11 +19,12 @@ To control an electrical device remotely through a cloud platform using MQTT com
 - MQTT Broker / MQTT Service
 
 # Circuit Diagram
+<img width="988" height="722" alt="image" src="https://github.com/user-attachments/assets/2670570a-16b5-4fbe-9b6a-1d2165f8b5c9" />
 
-<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/8d08ae5c-69ed-4bc8-b2e5-25daf0c57b16" />
-
+---
 
 # Procedure
+
 
 ## Step 1: Assemble the Circuit
 
@@ -90,45 +91,50 @@ To control an electrical device remotely through a cloud platform using MQTT com
 7. Record the commands and corresponding device states.
 
 # Program
-      #define BLYNK_TEMPLATE_ID "TMPL3FC5OeIaF"
-      #define BLYNK_TEMPLATE_NAME "LED Control"
-      #define BLYNK_AUTH_TOKEN "YOUR_NEW_AUTH_TOKEN"
-      
-      #define BLYNK_PRINT Serial
-      
-      #include <WiFiS3.h>
-      #include <BlynkSimpleWifi.h>
-      
-      char ssid[] = "YOUR_WIFI_NAME";
-      char pass[] = "YOUR_WIFI_PASSWORD";
-      
-      BLYNK_WRITE(V0)
-      {
-        int value = param.asInt();
-        digitalWrite(LED_BUILTIN, value);
-      }
-      
-      void setup()
-      {
-        Serial.begin(115200);
-      
-        pinMode(LED_BUILTIN, OUTPUT);
-        digitalWrite(LED_BUILTIN, LOW);
-      
-        Blynk.begin(BLYNK_AUTH_TOKEN, ssid, pass);
-      }
-      
-      void loop()
-      {
-        Blynk.run();
-      }
+
+```
+#define BLYNK_TEMPLATE_ID "TMPL3FC5OeIaF"
+#define BLYNK_TEMPLATE_NAME "LED Control"
+#define BLYNK_AUTH_TOKEN "YOUR_NEW_AUTH_TOKEN"
+
+#define BLYNK_PRINT Serial
+
+#include <WiFiS3.h>
+#include <BlynkSimpleWifi.h>
+
+char ssid[] = "YOUR_WIFI_NAME";
+char pass[] = "YOUR_WIFI_PASSWORD";
+
+BLYNK_WRITE(V0)
+{
+  int value = param.asInt();
+  digitalWrite(LED_BUILTIN, value);
+}
+
+void setup()
+{
+  Serial.begin(115200);
+
+  pinMode(LED_BUILTIN, OUTPUT);
+  digitalWrite(LED_BUILTIN, LOW);
+
+  Blynk.begin(BLYNK_AUTH_TOKEN, ssid, pass);
+}
+
+void loop()
+{
+  Blynk.run();
+}
+```
+
 
 
 > **Note:** The above program is written for an **ESP32** using the `WiFi.h` library. Replace the Wi-Fi credentials, MQTT broker address, and MQTT topic with the values used in the laboratory setup.
 
 # Observation
-<img width="447" height="623" alt="image" src="https://github.com/user-attachments/assets/8e078e34-d18b-4e74-a0dd-8a2950f4e21a" />
+<img width="443" height="657" alt="image" src="https://github.com/user-attachments/assets/bb2b40a6-0a29-4c2b-845c-896c87001b69" />
 
+<img width="447" height="572" alt="image" src="https://github.com/user-attachments/assets/f5a68bb3-53f6-4e56-8c07-616004a9b705" />
 
 # Result
 
